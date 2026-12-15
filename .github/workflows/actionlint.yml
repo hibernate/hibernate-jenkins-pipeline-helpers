@@ -1,0 +1,13 @@
+# Check workflow changes on pull requests with the shared Hibernate linter.
+name: GitHub Actions linter
+
+on:
+  pull_request:
+
+jobs:
+  actionlint:
+    # The linter reads the PR file list and checks out workflow changes.
+    permissions:
+      pull-requests: read
+      contents: read
+    uses: hibernate/.github/.github/workflows/actionlint.yml@main
